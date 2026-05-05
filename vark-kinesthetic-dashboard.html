@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VARK Kinesthetic Learning Lab</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  :root {
+    --bg: #0a0d14;
+    --surface: #111520;
+    --surface2: #161b28;
+    --border: #1e2638;
+    --accent1: #4fffb0;
+    --accent2: #ff6b6b;
+    --accent3: #7b8cff;
+    --accent4: #ffd166;
+    --text: #e8eaf0;
+    --muted: #6b7394;
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(75,255,176,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(75,255,176,.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+  .glow-orb.g1 { width: 600px; height: 600px; background: #4fffb030; top: -200px; left: -150px; }
+  .glow-orb.g2 { width: 400px; height: 400px; background: #7b8cff25; bottom: -100px; right: -100px; }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 36px 48px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-badge {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--accent1), var(--accent3));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 18px;
+    color: #0a0d14;
+    box-shadow: 0 0 24px #4fffb055;
+  }
+
+  .logo-text h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px; font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+  .logo-text p {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  .header-chips {
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+
+  .chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid;
+  }
+  .chip-green  { border-color: var(--accent1); color: var(--accent1); background: #4fffb010; }
+  .chip-purple { border-color: var(--accent3); color: var(--accent3); background: #7b8cff10; }
+  .chip-red    { border-color: var(--accent2); color: var(--accent2); background: #ff6b6b10; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative; z-index: 10;
+    padding: 48px 48px 0;
+  }
+  .hero-inner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 32px;
+    overflow: hidden;
+  }
+  .hero-inner::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, #4fffb020, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(24px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1px;
+  }
+  .hero h2 span { color: var(--accent1); }
+  .hero p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 520px;
+  }
+  .hero-stat {
+    display: flex; flex-direction: column; align-items: center;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 32px;
+    min-width: 140px;
+    text-align: center;
+  }
+  .hero-stat .num {
+    font-family: 'Syne', sans-serif;
+    font-size: 40px; font-weight: 800;
+    color: var(--accent1);
+    line-height: 1;
+  }
+  .hero-stat .label {
+    font-size: 12px; color: var(--muted);
+    margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+
+  /* ── GAMES GRID ── */
+  .section {
+    position: relative; z-index: 10;
+    padding: 40px 48px;
+  }
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent1);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    letter-spacing: -0.5px;
+  }
+
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+  }
+
+  .game-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .game-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  .game-card.c1::before { background: linear-gradient(90deg, var(--accent1), transparent); }
+  .game-card.c2::before { background: linear-gradient(90deg, var(--accent4), transparent); }
+  .game-card.c3::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .game-card.c4::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .game-card:hover { transform: translateY(-4px); border-color: #2e3550; box-shadow: 0 12px 40px #00000060; }
+  .game-card:hover::before { opacity: 1; }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+  .ci1 { background: #4fffb015; border: 1px solid #4fffb030; }
+  .ci2 { background: #ffd16615; border: 1px solid #ffd16630; }
+  .ci3 { background: #ff6b6b15; border: 1px solid #ff6b6b30; }
+  .ci4 { background: #7b8cff15; border: 1px solid #7b8cff30; }
+
+  .card-tag {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 99px;
+    margin-bottom: 10px;
+    display: inline-block;
+  }
+  .ct1 { color: var(--accent1); background: #4fffb015; }
+  .ct2 { color: var(--accent4); background: #ffd16615; }
+  .ct3 { color: var(--accent2); background: #ff6b6b15; }
+  .ct4 { color: var(--accent3); background: #7b8cff15; }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .card-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .card-meta {
+    display: flex; gap: 16px;
+    font-size: 12px; color: var(--muted);
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .card-meta span { display: flex; align-items: center; gap: 5px; }
+
+  .btn-play {
+    display: inline-flex;
+    align-items: center; gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .2s ease;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+  }
+  .bp1 { background: #4fffb020; color: var(--accent1); border: 1px solid #4fffb040; }
+  .bp2 { background: #ffd16620; color: var(--accent4); border: 1px solid #ffd16640; }
+  .bp3 { background: #ff6b6b20; color: var(--accent2); border: 1px solid #ff6b6b40; }
+  .bp4 { background: #7b8cff20; color: var(--accent3); border: 1px solid #7b8cff40; }
+  .btn-play:hover { filter: brightness(1.2); transform: translateY(-1px); }
+
+  /* ── MODAL OVERLAY ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: #0007;
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalIn .25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity:0; transform: scale(.96) translateY(10px); }
+    to   { opacity:1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    width: 36px; height: 36px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--muted);
+    transition: color .15s;
+    z-index: 10;
+  }
+  .modal-close:hover { color: var(--text); }
+
+  .modal-header {
+    padding: 32px 36px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .modal-header h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 800;
+  }
+  .modal-body { padding: 28px 36px 36px; }
+
+  /* ── CROSSWORD ── */
+  .crossword-wrap {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  @media(max-width: 700px) { .crossword-wrap { grid-template-columns: 1fr; } }
+
+  .cw-grid {
+    display: grid;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    width: fit-content;
+  }
+
+  .cw-row { display: flex; }
+  .cw-cell {
+    width: 38px; height: 38px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+    text-transform: uppercase;
+    position: relative;
+    background: var(--surface2);
+    transition: background .1s;
+  }
+  .cw-cell.black { background: #0a0d14; border-color: #0a0d14; }
+  .cw-cell.active { background: #4fffb020 !important; }
+  .cw-cell.correct { background: #4fffb030 !important; color: var(--accent1); }
+  .cw-cell.wrong   { background: #ff6b6b20 !important; color: var(--accent2); }
+
+  .cw-input {
+    position: absolute; inset: 0;
+    background: transparent;
+    border: none; outline: none;
+    text-align: center;
+    font-size: 16px; font-weight: 700;
+    color: var(--text);
+    text-transform: uppercase;
+    font-family: 'Syne', sans-serif;
+    cursor: pointer;
+    width: 100%; height: 100%;
+  }
+
+  .cell-num {
+    position: absolute; top: 2px; left: 3px;
+    font-size: 8px; color: var(--accent3); font-weight: 600;
+    line-height: 1; pointer-events: none;
+  }
+
+  .clues-panel { display: grid; gap: 20px; }
+  .clues-section h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--accent1);
+    margin-bottom: 10px;
+  }
+  .clue-item {
+    font-size: 13px; color: var(--muted);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all .15s;
+    line-height: 1.5;
+  }
+  .clue-item:hover { border-color: var(--border); background: var(--surface2); color: var(--text); }
+  .clue-item strong { color: var(--accent3); }
+  .clue-item.solved { color: var(--accent1); }
+
+  .cw-actions {
+    display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;
+  }
+
+  /* ── WORD SCRAMBLE ── */
+  .scramble-wrap { display: flex; flex-direction: column; gap: 24px; }
+  .scramble-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+  }
+  .scrambled-word {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .letter-tile {
+    width: 36px; height: 36px;
+    background: var(--accent3);
+    color: #fff;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 17px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 12px #7b8cff40;
+  }
+  .letter-tile.c2 { background: var(--accent1); color: #0a0d14; box-shadow: 0 4px 12px #4fffb040; }
+  .letter-tile.c3 { background: var(--accent4); color: #0a0d14; box-shadow: 0 4px 12px #ffd16640; }
+  .letter-tile.c4 { background: var(--accent2); color: #fff; box-shadow: 0 4px 12px #ff6b6b40; }
+
+  .scramble-input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px;
+    color: var(--text);
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+    transition: border-color .15s;
+  }
+  .scramble-input:focus { outline: none; border-color: var(--accent3); }
+  .scramble-input.correct { border-color: var(--accent1); background: #4fffb010; }
+  .scramble-input.wrong { border-color: var(--accent2); }
+
+  .scramble-clue {
+    font-size: 13px; color: var(--muted); margin-bottom: 10px;
+    font-style: italic;
+  }
+
+  .check-btn {
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; border: none;
+    font-family: 'DM Sans', sans-serif;
+    transition: all .15s;
+    white-space: nowrap;
+    background: #4fffb020; color: var(--accent1);
+    border: 1px solid #4fffb040;
+  }
+  .check-btn:hover { filter: brightness(1.2); }
+
+  /* ── MEMORY MATCH ── */
+  .memory-wrap { }
+  .memory-score-bar {
+    display: flex; gap: 20px; margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .mem-stat {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 13px; color: var(--muted);
+  }
+  .mem-stat strong { color: var(--text); font-family: 'Syne', sans-serif; font-size: 17px; display: block; }
+
+  .mem-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 560px;
+  }
+  @media(max-width: 600px) { .mem-grid { grid-template-columns: repeat(3,1fr); } }
+
+  .mem-card {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    cursor: pointer;
+    perspective: 600px;
+    min-height: 80px;
+  }
+  .mem-inner {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform .4s ease;
+  }
+  .mem-card.flipped .mem-inner { transform: rotateY(180deg); }
+  .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+
+  .mem-front, .mem-back {
+    position: absolute; inset: 0;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px;
+    text-align: center;
+    font-size: 12px; font-weight: 500;
+    line-height: 1.4;
+    border: 2px solid var(--border);
+  }
+  .mem-front {
+    background: var(--surface2);
+    font-size: 24px;
+  }
+  .mem-back {
+    background: var(--surface);
+    transform: rotateY(180deg);
+    color: var(--text);
+  }
+  .mem-card.matched .mem-back {
+    background: #4fffb015;
+    border-color: var(--accent1);
+    color: var(--accent1);
+  }
+
+  /* ── TRUE FALSE QUIZ ── */
+  .quiz-wrap { display: flex; flex-direction: column; gap: 18px; }
+  .quiz-progress {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    flex: 1; height: 6px;
+    background: var(--surface2);
+    border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent3), var(--accent1));
+    border-radius: 3px;
+    transition: width .4s ease;
+  }
+  .quiz-q-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+  }
+  .quiz-category {
+    font-size: 11px; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--accent3);
+    font-weight: 600; margin-bottom: 12px;
+  }
+  .quiz-question {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 700;
+    line-height: 1.5; color: var(--text);
+  }
+  .quiz-btns { display: flex; gap: 12px; margin-top: 24px; }
+  .quiz-btn {
+    flex: 1; padding: 14px;
+    border-radius: 12px;
+    font-size: 15px; font-weight: 700;
+    cursor: pointer; border: none;
+    font-family: 'Syne', sans-serif;
+    transition: all .15s;
+  }
+  .qb-true  { background: #4fffb020; color: var(--accent1); border: 2px solid #4fffb040; }
+  .qb-false { background: #ff6b6b20; color: var(--accent2); border: 2px solid #ff6b6b40; }
+  .qb-true:hover  { background: #4fffb035; }
+  .qb-false:hover { background: #ff6b6b35; }
+  .quiz-btn.selected-correct { background: var(--accent1); color: #0a0d14; }
+  .quiz-btn.selected-wrong   { background: var(--accent2); color: #fff; }
+
+  .quiz-feedback {
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .qf-correct { background: #4fffb015; border: 1px solid #4fffb030; color: var(--accent1); }
+  .qf-wrong   { background: #ff6b6b15; border: 1px solid #ff6b6b30; color: var(--accent2); }
+
+  .quiz-nav { display: flex; gap: 10px; justify-content: flex-end; }
+
+  .quiz-result {
+    text-align: center; padding: 40px 20px;
+  }
+  .quiz-result .score-big {
+    font-family: 'Syne', sans-serif;
+    font-size: 72px; font-weight: 800;
+    color: var(--accent1);
+    line-height: 1;
+  }
+
+  /* ── SCORE BOARD ── */
+  .score-board {
+    position: relative; z-index: 10;
+    padding: 0 48px 48px;
+  }
+  .score-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+  }
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .score-card .sc-game { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .score-card .sc-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px; font-weight: 800;
+    color: var(--accent1);
+  }
+  .score-card .sc-sub { font-size: 12px; color: var(--muted); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* util */
+  .flex { display: flex; }
+  .gap-10 { gap: 10px; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .t-muted { color: var(--muted); font-size: 13px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="glow-orb g1"></div>
+<div class="glow-orb g2"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-area">
+    <div class="logo-badge">K</div>
+    <div class="logo-text">
+      <h1>KineLearn Lab</h1>
+      <p>VARK · Kinesthetic Module</p>
+    </div>
+  </div>
+  <div class="header-chips">
+    <span class="chip chip-green">✦ VARK Project</span>
+    <span class="chip chip-purple">AI Learning Platform</span>
+    <span class="chip chip-red">Team 23 · VI Sem</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h2>Learn by <span>Doing,</span><br/>Not Just Reading.</h2>
+      <p>Kinesthetic learners thrive through interaction, hands-on challenges, and active problem solving. Pick any game below — each one is built around your study material to reinforce retention through play.</p>
+    </div>
+    <div class="hero-stat">
+      <span class="num" id="totalScore">0</span>
+      <span class="label">Total Points</span>
+    </div>
+  </div>
+</div>
+
+<!-- GAMES SECTION -->
+<div class="section">
+  <p class="section-label">▸ Select a Game</p>
+  <h2 class="section-title">Kinesthetic Game Library</h2>
+
+  <div class="games-grid">
+
+    <!-- Crossword -->
+    <div class="game-card c1" onclick="openModal('crossword')">
+      <div class="card-icon ci1">⊞</div>
+      <span class="card-tag ct1">Word Game</span>
+      <h3 class="card-title">Crossword Puzzle</h3>
+      <p class="card-desc">Fill the grid using clues drawn from VARK platform concepts — from BERT to federated learning. Tests recall through active writing.</p>
+      <div class="cw-actions">
+        <button class="btn-play bp1">▶ Play Now →</button>
+      </div>
+      <div class="card-meta">
+        <span>⏱ ~10 min</span>
+        <span>🧩 9 words</span>
+        <span>⭐ Medium</span>
+      </div>
+    </div>
+
+    <!-- Word Scramble -->
+    <div class="game-card c2" onclick="openModal('scramble')">
+      <div class="card-icon ci2">⇄</div>
+      <span class="card-tag ct2">Scramble</span>
+      <h3 class="card-title">Word Scramble</h3>
+      <p class="card-desc">Key technical terms from the project are scrambled — unscramble them before the next round. Fast-paced and satisfying.</p>
+      <div class="cw-actions">
+        <button class="btn-play bp2">▶ Play Now →</button>
+      </div>
+      <div class="card-meta">
+        <span>⏱ ~5 min</span>
+        <span>🔤 8 terms</span>
+        <span>⭐ Easy</span>
+      </div>
+    </div>
+
+    <!-- Memory Match -->
+    <div class="game-card c3" onclick="openModal('memory')">
+      <div class="card-icon ci3">◫</div>
+      <span class="card-tag ct3">Memory</span>
+      <h3 class="card-title">Concept Match</h3>
+      <p class="card-desc">Flip cards to match concepts with their definitions. Builds deep association between terms and meaning through repetition.</p>
+      <div class="cw-actions">
+        <button class="btn-play bp3">▶ Play Now →</button>
+      </div>
+      <div class="card-meta">
+        <span>⏱ ~7 min</span>
+        <span>🃏 8 pairs</span>
+        <span>⭐ Easy</span>
+      </div>
+    </div>
+
+    <!-- True/False Quiz -->
+    <div class="game-card c4" onclick="openModal('quiz')">
+      <div class="card-icon ci4">✓✗</div>
+      <span class="card-tag ct4">Quiz</span>
+      <h3 class="card-title">True or False Blitz</h3>
+      <p class="card-desc">Rapid-fire true/false questions on project methodology, objectives, and tech stack. Instant feedback explains each answer.</p>
+      <div class="cw-actions">
+        <button class="btn-play bp4">▶ Play Now →</button>
+      </div>
+      <div class="card-meta">
+        <span>⏱ ~4 min</span>
+        <span>❓ 10 Qs</span>
+        <span>⭐ Medium</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCORE BOARD -->
+<div class="score-board">
+  <p class="section-label">▸ Your Progress</p>
+  <h2 class="section-title">Score Board</h2>
+  <div class="score-cards">
+    <div class="score-card">
+      <span class="sc-game">Crossword</span>
+      <span class="sc-val" id="sc-crossword">—</span>
+      <span class="sc-sub">points earned</span>
+    </div>
+    <div class="score-card">
+      <span class="sc-game">Word Scramble</span>
+      <span class="sc-val" id="sc-scramble">—</span>
+      <span class="sc-sub">points earned</span>
+    </div>
+    <div class="score-card">
+      <span class="sc-game">Concept Match</span>
+      <span class="sc-val" id="sc-memory">—</span>
+      <span class="sc-sub">points earned</span>
+    </div>
+    <div class="score-card">
+      <span class="sc-game">True / False</span>
+      <span class="sc-val" id="sc-quiz">—</span>
+      <span class="sc-sub">points earned</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODALS ══════════ -->
+
+<!-- 1. CROSSWORD MODAL -->
+<div class="modal-overlay" id="modal-crossword">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('crossword')">✕</button>
+    <div class="modal-header">
+      <div class="card-icon ci1" style="margin:0">⊞</div>
+      <div>
+        <span class="card-tag ct1">Word Game</span>
+        <h3>Crossword Puzzle</h3>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="crossword-wrap">
+        <div>
+          <div class="cw-grid" id="cw-grid"></div>
+          <div class="cw-actions">
+            <button class="btn-play bp1" onclick="checkCrossword()">✔ Check</button>
+            <button class="btn-play" style="background:#1e2638;color:#6b7394;border:1px solid #1e2638" onclick="revealCrossword()">👁 Reveal</button>
+            <button class="btn-play" style="background:#1e2638;color:#6b7394;border:1px solid #1e2638" onclick="resetCrossword()">↺ Reset</button>
+          </div>
+          <p class="t-muted mt-8" id="cw-msg"></p>
+        </div>
+        <div class="clues-panel">
+          <div class="clues-section">
+            <h4>↔ Across</h4>
+            <div id="clues-across"></div>
+          </div>
+          <div class="clues-section">
+            <h4>↕ Down</h4>
+            <div id="clues-down"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. WORD SCRAMBLE MODAL -->
+<div class="modal-overlay" id="modal-scramble">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('scramble')">✕</button>
+    <div class="modal-header">
+      <div class="card-icon ci2" style="margin:0">⇄</div>
+      <div>
+        <span class="card-tag ct2">Scramble</span>
+        <h3>Word Scramble</h3>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p class="t-muted" style="margin-bottom:20px">Unscramble each technical term from the VARK AI Platform project.</p>
+      <div class="scramble-wrap" id="scramble-list"></div>
+      <div class="cw-actions" style="margin-top:24px">
+        <button class="btn-play bp2" onclick="checkScramble()">✔ Check All</button>
+        <button class="btn-play" style="background:#1e2638;color:#6b7394;border:1px solid #1e2638" onclick="resetScramble()">↺ Reset</button>
+      </div>
+      <p class="t-muted mt-8" id="scramble-msg"></p>
+    </div>
+  </div>
+</div>
+
+<!-- 3. MEMORY MATCH MODAL -->
+<div class="modal-overlay" id="modal-memory">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('memory')">✕</button>
+    <div class="modal-header">
+      <div class="card-icon ci3" style="margin:0">◫</div>
+      <div>
+        <span class="card-tag ct3">Memory</span>
+        <h3>Concept Match</h3>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="memory-score-bar">
+        <div class="mem-stat"><strong id="mem-matches">0</strong>Pairs Found</div>
+        <div class="mem-stat"><strong id="mem-flips">0</strong>Flips</div>
+        <div class="mem-stat"><strong id="mem-best">—</strong>Best Score</div>
+      </div>
+      <div class="mem-grid" id="mem-grid"></div>
+      <div class="cw-actions" style="margin-top:20px">
+        <button class="btn-play bp3" onclick="initMemory()">↺ New Game</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. QUIZ MODAL -->
+<div class="modal-overlay" id="modal-quiz">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('quiz')">✕</button>
+    <div class="modal-header">
+      <div class="card-icon ci4" style="margin:0">✓✗</div>
+      <div>
+        <span class="card-tag ct4">Quiz</span>
+        <h3>True or False Blitz</h3>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div id="quiz-screen">
+        <div class="quiz-progress">
+          <span class="t-muted" id="quiz-counter">Q 1 / 10</span>
+          <div class="progress-bar"><div class="progress-fill" id="quiz-prog" style="width:10%"></div></div>
+          <span class="t-muted" id="quiz-pts">0 pts</span>
+        </div>
+        <div class="quiz-q-card">
+          <p class="quiz-category" id="qz-cat"></p>
+          <p class="quiz-question" id="qz-q"></p>
+          <div class="quiz-btns">
+            <button class="quiz-btn qb-true" id="qb-true" onclick="answerQuiz(true)">✓ TRUE</button>
+            <button class="quiz-btn qb-false" id="qb-false" onclick="answerQuiz(false)">✗ FALSE</button>
+          </div>
+        </div>
+        <div class="quiz-feedback" id="qz-feedback"></div>
+        <div class="quiz-nav" style="margin-top:16px">
+          <button class="btn-play bp4 hidden" id="qz-next" onclick="nextQuestion()">Next →</button>
+        </div>
+      </div>
+      <div class="quiz-result hidden" id="quiz-result">
+        <div class="score-big" id="qr-score">0</div>
+        <p style="font-family:'Syne',sans-serif;font-size:20px;margin-top:8px">/ 10 Correct</p>
+        <p class="t-muted" style="margin-top:12px" id="qr-msg"></p>
+        <div class="cw-actions" style="justify-content:center;margin-top:24px">
+          <button class="btn-play bp4" onclick="initQuiz()">↺ Play Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─────────────────────────────────────────────
+//  SCORES
+// ─────────────────────────────────────────────
+const scores = { crossword: 0, scramble: 0, memory: 0, quiz: 0 };
+function addScore(game, pts) {
+  scores[game] = Math.max(scores[game], pts);
+  document.getElementById('sc-' + game).textContent = scores[game];
+  const total = Object.values(scores).reduce((a,b) => a+b, 0);
+  document.getElementById('totalScore').textContent = total;
+}
+
+// ─────────────────────────────────────────────
+//  MODAL HELPERS
+// ─────────────────────────────────────────────
+function openModal(id) {
+  document.getElementById('modal-'+id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (id === 'crossword' && !cwBuilt) buildCrossword();
+  if (id === 'scramble'  && !scBuilt)  buildScramble();
+  if (id === 'memory'    && !memBuilt)  initMemory();
+  if (id === 'quiz'      && !qzBuilt)   initQuiz();
+}
+function closeModal(id) {
+  document.getElementById('modal-'+id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(o =>
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'), document.body.style.overflow = ''; }));
+
+// ─────────────────────────────────────────────
+//  1. CROSSWORD
+// ─────────────────────────────────────────────
+const CW_ROWS = 13, CW_COLS = 15;
+const WORDS = [
+  { word: 'VARK',       row: 0, col: 5, dir: 'A', num: 1,  clue: 'Across: Learning styles model (Visual, Auditory, Reading, Kinesthetic)' },
+  { word: 'BERT',       row: 2, col: 0, dir: 'A', num: 2,  clue: 'Across: Transformer-based NLP model used in the AI engine' },
+  { word: 'BART',       row: 4, col: 3, dir: 'A', num: 3,  clue: 'Across: Sequence-to-sequence model for content summarisation' },
+  { word: 'MANIM',      row: 6, col: 1, dir: 'A', num: 4,  clue: 'Across: Python library used for creating mathematical animations' },
+  { word: 'SUPABASE',   row: 8, col: 0, dir: 'A', num: 5,  clue: 'Across: PostgreSQL-based database used in the platform' },
+  { word: 'CELERY',     row: 10,col: 2, dir: 'A', num: 6,  clue: 'Across: Distributed task queue used with Django on GCP' },
+  { word: 'DJANGO',     row: 12,col: 4, dir: 'A', num: 7,  clue: 'Across: Python web framework powering the backend' },
+  { word: 'RAG',        row: 0, col: 5, dir: 'D', num: 8,  clue: 'Down: Retrieval-Augmented Generation (abbrev.) used for LLM grounding' },
+  { word: 'KINESTHETIC',row: 0, col: 9, dir: 'D', num: 9,  clue: 'Down: The K in VARK; learning through physical activity and doing' },
+];
+
+let cwBuilt = false;
+let cwGrid = [];
+
+function buildCrossword() {
+  cwBuilt = true;
+  cwGrid = Array.from({length: CW_ROWS}, () => Array(CW_COLS).fill(null));
+  WORDS.forEach(w => {
+    for (let i = 0; i < w.word.length; i++) {
+      const r = w.dir === 'A' ? w.row : w.row + i;
+      const c = w.dir === 'A' ? w.col + i : w.col;
+      if (!cwGrid[r]) cwGrid[r] = Array(CW_COLS).fill(null);
+      cwGrid[r][c] = { letter: w.word[i], num: i === 0 ? w.num : (cwGrid[r][c]?.num || null) };
+    }
+  });
+
+  // Render grid
+  const gridEl = document.getElementById('cw-grid');
+  gridEl.style.gridTemplateColumns = `repeat(${CW_COLS}, 38px)`;
+  gridEl.innerHTML = '';
+  for (let r = 0; r < CW_ROWS; r++) {
+    const row = document.createElement('div');
+    row.className = 'cw-row';
+    for (let c = 0; c < CW_COLS; c++) {
+      const cell = document.createElement('div');
+      cell.className = 'cw-cell';
+      cell.id = `cw-${r}-${c}`;
+      if (cwGrid[r]?.[c]) {
+        cell.dataset.answer = cwGrid[r][c].letter;
+        if (cwGrid[r][c].num) {
+          const n = document.createElement('span');
+          n.className = 'cell-num';
+          n.textContent = cwGrid[r][c].num;
+          cell.appendChild(n);
+        }
+        const inp = document.createElement('input');
+        inp.className = 'cw-input';
+        inp.maxLength = 1;
+        inp.setAttribute('autocomplete', 'off');
+        inp.id = `cwi-${r}-${c}`;
+        inp.addEventListener('input', () => {
+          inp.value = inp.value.toUpperCase().slice(-1);
+          navigateCW(r, c);
+        });
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Backspace' && !inp.value) prevCW(r, c);
+        });
+        cell.appendChild(inp);
+      } else {
+        cell.classList.add('black');
+      }
+      row.appendChild(cell);
+    }
+    gridEl.appendChild(row);
+  }
+
+  // Render clues
+  const ca = document.getElementById('clues-across');
+  const cd = document.getElementById('clues-down');
+  ca.innerHTML = ''; cd.innerHTML = '';
+  WORDS.forEach(w => {
+    const div = document.createElement('div');
+    div.className = 'clue-item';
+    div.innerHTML = `<strong>${w.num}.</strong> ${w.clue.replace(/^(Across|Down): /,'')}`;
+    div.onclick = () => focusCW(w.row, w.col);
+    if (w.dir === 'A') ca.appendChild(div); else cd.appendChild(div);
+  });
+}
+
+function navigateCW(r, c) {
+  // simple: move right then down
+  if (c + 1 < CW_COLS && cwGrid[r]?.[c+1]) focusCW(r, c+1);
+  else if (r + 1 < CW_ROWS) {
+    for (let nc = 0; nc < CW_COLS; nc++)
+      if (cwGrid[r+1]?.[nc]) { focusCW(r+1, nc); break; }
+  }
+}
+function prevCW(r, c) {
+  if (c > 0 && cwGrid[r]?.[c-1]) focusCW(r, c-1);
+}
+function focusCW(r, c) {
+  const inp = document.getElementById(`cwi-${r}-${c}`);
+  if (inp) inp.focus();
+}
+
+function checkCrossword() {
+  let correct = 0, total = 0;
+  for (let r = 0; r < CW_ROWS; r++)
+    for (let c = 0; c < CW_COLS; c++)
+      if (cwGrid[r]?.[c]) {
+        total++;
+        const inp = document.getElementById(`cwi-${r}-${c}`);
+        const cell = document.getElementById(`cw-${r}-${c}`);
+        cell.classList.remove('correct','wrong');
+        if (inp.value.toUpperCase() === cwGrid[r][c].letter) {
+          cell.classList.add('correct'); correct++;
+        } else if (inp.value) {
+          cell.classList.add('wrong');
+        }
+      }
+  const pct = Math.round(correct/total*100);
+  document.getElementById('cw-msg').textContent = `${correct}/${total} correct (${pct}%)`;
+  addScore('crossword', correct * 10);
+}
+
+function revealCrossword() {
+  for (let r = 0; r < CW_ROWS; r++)
+    for (let c = 0; c < CW_COLS; c++)
+      if (cwGrid[r]?.[c]) {
+        const inp = document.getElementById(`cwi-${r}-${c}`);
+        if (inp) inp.value = cwGrid[r][c].letter;
+      }
+  document.getElementById('cw-msg').textContent = 'Revealed!';
+}
+
+function resetCrossword() {
+  for (let r = 0; r < CW_ROWS; r++)
+    for (let c = 0; c < CW_COLS; c++)
+      if (cwGrid[r]?.[c]) {
+        const inp = document.getElementById(`cwi-${r}-${c}`);
+        const cell = document.getElementById(`cw-${r}-${c}`);
+        if (inp) inp.value = '';
+        cell.classList.remove('correct','wrong');
+      }
+  document.getElementById('cw-msg').textContent = '';
+}
+
+// ─────────────────────────────────────────────
+//  2. WORD SCRAMBLE
+// ─────────────────────────────────────────────
+const SCRAMBLE_WORDS = [
+  { word: 'VARK',         clue: 'The four learning style types framework' },
+  { word: 'BERT',         clue: 'Google\'s transformer NLP model' },
+  { word: 'FEDERATED',    clue: 'Type of privacy-preserving distributed learning' },
+  { word: 'SUPABASE',     clue: 'Open-source Firebase alternative used as DB' },
+  { word: 'KINESTHETIC',  clue: 'Learning by physical activity / hands-on doing' },
+  { word: 'MULTIMODAL',   clue: 'Combining multiple types of data inputs/outputs' },
+  { word: 'CELERY',       clue: 'Async task queue used with Django' },
+  { word: 'MANIM',        clue: 'Animation engine for math explanations' },
+];
+
+let scBuilt = false;
+const tileColors = ['', 'c2', 'c3', 'c4'];
+
+function scramble(word) {
+  const arr = word.split('');
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  if (arr.join('') === word) return scramble(word);
+  return arr.join('');
+}
+
+function buildScramble() {
+  scBuilt = true;
+  const list = document.getElementById('scramble-list');
+  list.innerHTML = '';
+  SCRAMBLE_WORDS.forEach((item, idx) => {
+    const sc = scramble(item.word);
+    const colorClass = tileColors[idx % 4];
+    const card = document.createElement('div');
+    card.className = 'scramble-card';
+    card.innerHTML = `
+      <div>
+        <p class="scramble-clue">💡 ${item.clue}</p>
+        <div class="scrambled-word">${sc.split('').map(l => `<div class="letter-tile ${colorClass}">${l}</div>`).join('')}</div>
+        <input class="scramble-input" id="sc-inp-${idx}" placeholder="Type your answer…" autocomplete="off" spellcheck="false" />
+      </div>
+      <button class="check-btn" onclick="checkSingle(${idx}, '${item.word}')">Check</button>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function checkSingle(idx, answer) {
+  const inp = document.getElementById(`sc-inp-${idx}`);
+  inp.classList.remove('correct','wrong');
+  if (inp.value.toUpperCase().trim() === answer) {
+    inp.classList.add('correct');
+  } else {
+    inp.classList.add('wrong');
+  }
+}
+
+function checkScramble() {
+  let c = 0;
+  SCRAMBLE_WORDS.forEach((item, idx) => {
+    const inp = document.getElementById(`sc-inp-${idx}`);
+    inp.classList.remove('correct','wrong');
+    if (inp.value.toUpperCase().trim() === item.word) {
+      inp.classList.add('correct'); c++;
+    } else if (inp.value) {
+      inp.classList.add('wrong');
+    }
+  });
+  document.getElementById('scramble-msg').textContent = `${c}/${SCRAMBLE_WORDS.length} correct!`;
+  addScore('scramble', c * 15);
+}
+
+function resetScramble() {
+  scBuilt = false;
+  buildScramble();
+  document.getElementById('scramble-msg').textContent = '';
+}
+
+// ─────────────────────────────────────────────
+//  3. MEMORY MATCH
+// ─────────────────────────────────────────────
+const MEM_PAIRS = [
+  { term: 'VARK',         def: 'Visual · Auditory · Read/Write · Kinesthetic' },
+  { term: 'RAG',          def: 'Retrieval-Augmented Generation for LLMs' },
+  { term: 'BERT',         def: 'Bidirectional Encoder Representations Transformers' },
+  { term: 'Supabase',     def: 'PostgreSQL-based open-source database' },
+  { term: 'Manim',        def: 'Python animation library for visualisations' },
+  { term: 'Celery',       def: 'Async task queue running on Django + GCP' },
+  { term: 'Next.js',      def: 'React framework used for the platform frontend' },
+  { term: 'Federated',    def: 'Distributed ML approach preserving data privacy' },
+];
+
+let memBuilt = false, memFlipped = [], memMatched = 0, memFlips = 0;
+
+function initMemory() {
+  memBuilt = true; memFlipped = []; memMatched = 0; memFlips = 0;
+  document.getElementById('mem-matches').textContent = '0';
+  document.getElementById('mem-flips').textContent = '0';
+  const cards = [...MEM_PAIRS.map((p,i) => ({id: i*2,   text: p.term, pair: i, type:'term'})),
+                 ...MEM_PAIRS.map((p,i) => ({id: i*2+1, text: p.def,  pair: i, type:'def'}))];
+  shuffle(cards);
+  const grid = document.getElementById('mem-grid');
+  grid.innerHTML = '';
+  cards.forEach((c, idx) => {
+    const card = document.createElement('div');
+    card.className = 'mem-card';
+    card.id = `mc-${idx}`;
+    card.dataset.pair = c.pair;
+    card.dataset.type = c.type;
+    card.innerHTML = `
+      <div class="mem-inner">
+        <div class="mem-front">🧠</div>
+        <div class="mem-back">${c.text}</div>
+      </div>`;
+    card.addEventListener('click', () => flipMemCard(idx, c));
+    grid.appendChild(card);
+  });
+}
+
+function flipMemCard(idx, c) {
+  const card = document.getElementById(`mc-${idx}`);
+  if (card.classList.contains('flipped') || card.classList.contains('matched') || memFlipped.length === 2) return;
+  card.classList.add('flipped');
+  memFlipped.push({ idx, c });
+  memFlips++;
+  document.getElementById('mem-flips').textContent = memFlips;
+  if (memFlipped.length === 2) {
+    const [a, b] = memFlipped;
+    if (a.c.pair === b.c.pair && a.c.type !== b.c.type) {
+      setTimeout(() => {
+        document.getElementById(`mc-${a.idx}`).classList.add('matched');
+        document.getElementById(`mc-${b.idx}`).classList.add('matched');
+        memMatched++;
+        document.getElementById('mem-matches').textContent = memMatched;
+        memFlipped = [];
+        if (memMatched === MEM_PAIRS.length) {
+          const pts = Math.max(0, 160 - memFlips * 4);
+          addScore('memory', pts);
+          const best = document.getElementById('mem-best');
+          const cur = parseInt(best.textContent) || 0;
+          best.textContent = Math.max(cur, pts);
+        }
+      }, 600);
+    } else {
+      setTimeout(() => {
+        document.getElementById(`mc-${a.idx}`).classList.remove('flipped');
+        document.getElementById(`mc-${b.idx}`).classList.remove('flipped');
+        memFlipped = [];
+      }, 900);
+    }
+  }
+}
+
+function shuffle(arr) {
+  for (let i = arr.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+}
+
+// ─────────────────────────────────────────────
+//  4. TRUE / FALSE QUIZ
+// ─────────────────────────────────────────────
+const QUESTIONS = [
+  { q: 'The VARK model stands for Visual, Auditory, Reading/Writing, and Kinesthetic.', ans: true,  exp: 'Correct! VARK is an acronym for these four learning style categories.', cat: 'VARK Basics' },
+  { q: 'This project uses GPT-4 as its primary language model.', ans: false, exp: 'False. The project uses BERT and BART (along with a RAG-based LLM), not GPT-4.', cat: 'AI Models' },
+  { q: 'The frontend is built with Next.js and deployed on Vercel.', ans: true,  exp: 'Correct! The tech stack explicitly lists Next.js (Vercel) for the frontend.', cat: 'Tech Stack' },
+  { q: 'VARK assessments in this project are purely self-reported and static.', ans: false, exp: 'False. The project uses a hybrid approach combining static VARK tests with real-time cookie-based behavioral tracking.', cat: 'Methodology' },
+  { q: 'Manim is used in the project to generate visual animations.', ans: true,  exp: 'Correct! Manim is listed as a visualization tool alongside Matplotlib and Mermaid.js.', cat: 'Tech Stack' },
+  { q: 'The platform targets only visual learners.', ans: false, exp: 'False. The platform personalises content for all four VARK types: Visual, Auditory, Reading/Writing, and Kinesthetic.', cat: 'VARK Basics' },
+  { q: 'Federated learning helps maintain data privacy by keeping data distributed.', ans: true,  exp: 'Correct! Fu et al. (2025) demonstrated 97% accuracy while maintaining privacy using federated learning.', cat: 'Literature' },
+  { q: 'Celery is the database used in the project.', ans: false, exp: 'False. Celery is the distributed task queue. The database is Supabase (PostgreSQL).', cat: 'Tech Stack' },
+  { q: 'The project targets over 85% accuracy in identifying learner types.', ans: true,  exp: 'Correct! One of the proposed outcomes is achieving >85% accuracy in learner classification.', cat: 'Objectives' },
+  { q: 'js-cookie is used for session-based tracking that resets every 24 hours.', ans: false, exp: 'False. js-cookie is configured with 365-day persistence, not 24 hours.', cat: 'Methodology' },
+];
+
+let qzBuilt = false, qzIdx = 0, qzScore = 0;
+
+function initQuiz() {
+  qzBuilt = true; qzIdx = 0; qzScore = 0;
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  document.getElementById('quiz-result').classList.add('hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[qzIdx];
+  document.getElementById('quiz-counter').textContent = `Q ${qzIdx+1} / ${QUESTIONS.length}`;
+  document.getElementById('quiz-prog').style.width = `${(qzIdx+1)/QUESTIONS.length*100}%`;
+  document.getElementById('quiz-pts').textContent = `${qzScore} pts`;
+  document.getElementById('qz-cat').textContent = q.cat;
+  document.getElementById('qz-q').textContent = q.q;
+  const fb = document.getElementById('qz-feedback');
+  fb.classList.remove('show','qf-correct','qf-wrong');
+  fb.textContent = '';
+  document.getElementById('qb-true').className = 'quiz-btn qb-true';
+  document.getElementById('qb-false').className = 'quiz-btn qb-false';
+  document.getElementById('qb-true').disabled = false;
+  document.getElementById('qb-false').disabled = false;
+  document.getElementById('qz-next').classList.add('hidden');
+}
+
+function answerQuiz(ans) {
+  const q = QUESTIONS[qzIdx];
+  const fb = document.getElementById('qz-feedback');
+  document.getElementById('qb-true').disabled = true;
+  document.getElementById('qb-false').disabled = true;
+  if (ans === q.ans) {
+    qzScore++;
+    fb.textContent = '✓ Correct! ' + q.exp;
+    fb.className = 'quiz-feedback show qf-correct';
+    document.getElementById(ans ? 'qb-true' : 'qb-false').classList.add('selected-correct');
+  } else {
+    fb.textContent = '✗ ' + q.exp;
+    fb.className = 'quiz-feedback show qf-wrong';
+    document.getElementById(ans ? 'qb-true' : 'qb-false').classList.add('selected-wrong');
+  }
+  document.getElementById('qz-next').classList.remove('hidden');
+}
+
+function nextQuestion() {
+  qzIdx++;
+  if (qzIdx >= QUESTIONS.length) {
+    document.getElementById('quiz-screen').classList.add('hidden');
+    document.getElementById('quiz-result').classList.remove('hidden');
+    document.getElementById('qr-score').textContent = qzScore;
+    const msgs = ['Keep practicing!', 'Good effort!', 'Nice work!', 'Great job!', 'Perfect score! 🎉'];
+    document.getElementById('qr-msg').textContent = msgs[Math.min(Math.floor(qzScore/2), 4)];
+    addScore('quiz', qzScore * 10);
+  } else {
+    renderQuestion();
+  }
+}
+</script>
+</body>
+</html>

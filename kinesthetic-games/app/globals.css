@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0a0a0f;
+  color: white;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.4);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.5);
+}
+
+/* Safari fix: backface-visibility must be set via CSS, not just inline React styles */
+[data-face] {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Prevent text selection during word-search drag */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Crossword grid input — hide caret on iOS */
+.crossword-input {
+  caret-color: transparent;
+}
+.crossword-input:focus {
+  caret-color: #a78bfa;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+  50% { box-shadow: 0 0 12px 4px rgba(52, 211, 153, 0.25); }
+}
+
+.solved-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}

@@ -1,0 +1,3 @@
+djangorestframework
+keybert
+unstructured[pdf,pptx]
